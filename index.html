@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memória HD — Jogo de Memória</title>
+<meta name="description" content="Vira as cartas, encontra os pares e bate o teu recorde. Um jogo da memória animado com três níveis de dificuldade, feito em HTML, CSS e JavaScript." />
+<meta property="og:title" content="Memória HD — Jogo de Memória" />
+<meta property="og:description" content="Vira as cartas, encontra os pares e bate o teu recorde." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0a0a0f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<div class="splash" id="splash">
+  <div class="splash-content">
+    <span class="splash-icon" id="splash-icon">🧠</span>
+    <h1 class="splash-title">Memória HD</h1>
+    <p class="splash-tagline"><span data-i18n="splashTagline">A baralhar as cartas</span><span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+
+    <div class="splash-credit">
+      <p class="splash-by">
+        <span data-i18n="footerBy">Desenvolvido por</span>
+        <strong>David Arsénio Martins</strong>
+      </p>
+      <div class="splash-links">
+        <a href="https://ividi.dev/" target="_blank" rel="noopener noreferrer">ividi.dev</a>
+        <span class="dot">·</span>
+        <a href="https://github.com/VidiPT89/memoryHD" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+
+    <p class="splash-skip" data-i18n="splashSkip">toca para continuar</p>
+  </div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">Memória HD</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Som" title="Som">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Mudar idioma">
+        <span class="flag" id="lang-flag">🇵🇹</span>
+        <span id="lang-label">PT</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">JOGO DE MEMÓRIA</p>
+      <h1 class="title">
+        <span class="title-line" data-i18n="title1">Testa a tua</span>
+        <span class="title-line accent" data-i18n="title2">Memória</span>
+      </h1>
+      <p class="tagline" data-i18n="tagline">Vira duas cartas de cada vez e encontra todos os pares. Memoriza a posição, evita erros e bate o teu recorde.</p>
+    </section>
+
+    <section class="difficulty-picker" id="difficulty-picker" role="radiogroup" aria-label="Dificuldade">
+      <button class="diff-btn" data-diff="easy" role="radio" aria-checked="false" type="button">
+        <span class="diff-name" data-i18n="diffEasy">Fácil</span>
+        <span class="diff-meta" data-i18n="diffEasyMeta">6 pares</span>
+      </button>
+      <button class="diff-btn is-active" data-diff="normal" role="radio" aria-checked="true" type="button">
+        <span class="diff-name" data-i18n="diffNormal">Normal</span>
+        <span class="diff-meta" data-i18n="diffNormalMeta">8 pares</span>
+      </button>
+      <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false" type="button">
+        <span class="diff-name" data-i18n="diffHard">Difícil</span>
+        <span class="diff-meta" data-i18n="diffHardMeta">12 pares</span>
+      </button>
+    </section>
+
+    <section class="game-card" id="game-card">
+      <div class="game-card-glow"></div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-label" data-i18n="movesLabel">Jogadas</span>
+          <span class="stat-value" id="moves-value">0</span>
+        </div>
+        <div class="stat center">
+          <span class="stat-label" data-i18n="timeLabel">Tempo</span>
+          <span class="stat-value" id="time-value">00:00</span>
+        </div>
+        <div class="stat right">
+          <span class="stat-label" data-i18n="pairsLabel">Pares</span>
+          <span class="stat-value" id="pairs-value">0/8</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+        <p class="peek-msg" id="peek-msg" data-i18n="peekMsg">Memoriza as cartas...</p>
+      </div>
+
+      <p class="feedback" id="feedback" aria-live="polite">&nbsp;</p>
+
+      <div class="game-actions">
+        <span class="best-line"><span data-i18n="bestLabel">Melhor</span>: <span id="best-value">—</span></span>
+        <button id="reset-btn" class="ghost-btn" type="button" data-i18n="newGameBtn">Novo Jogo</button>
+      </div>
+    </section>
+
+    <p class="hint-note" data-i18n="consoleHint">💡 Dica: abre a consola do navegador para veres informação de desenvolvimento.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span data-i18n="footerBy">Desenvolvido por</span>
+      <strong>David Arsénio Martins</strong>
+    </p>
+    <div class="footer-links">
+      <a href="https://ividi.dev/" target="_blank" rel="noopener noreferrer">ividi.dev</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/VidiPT89/memoryHD" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="modal" id="modal">
+    <span class="modal-icon" id="modal-icon">🎉</span>
+    <h2 class="modal-title" id="modal-title">Título</h2>
+    <p class="modal-text" id="modal-text">Texto</p>
+    <div class="modal-stats" id="modal-stats"></div>
+    <div class="modal-actions">
+      <button class="primary-btn" id="modal-replay" type="button" data-i18n="playAgainBtn">Jogar Novamente</button>
+      <button class="ghost-btn" id="modal-close" type="button" data-i18n="closeBtn">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
