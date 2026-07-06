@@ -1,10 +1,10 @@
-# 🧠 Memória HD — Card Matching Memory Game
+# 🧠 Memory HD — Card Matching Memory Game
 
 > A polished, animated remake of the classic memory card game — flip, match, and race the clock across three difficulty levels.
 
 **🎮 [Live Demo](https://vidipt89.github.io/memoryHD/)**
 
-"Memória" is a browser-based memory matching game built with vanilla HTML, CSS and JavaScript — no frameworks, no build step. A grid of face-down cards hides food-themed pairs; flip two at a time and try to remember where each symbol is. Every game opens with a brief peek at the whole board before the cards flip back down, then it's down to memory, moves and the clock. A live stat row tracks moves, elapsed time and pairs found, while a modal with confetti celebrates the win and recaps your score against your personal best. The whole interface is fully bilingual, switching instantly between European Portuguese and English.
+"Memory HD" is a browser-based memory matching game built with vanilla HTML, CSS and JavaScript — no frameworks, no build step. A grid of face-down cards hides food-themed pairs; flip two at a time and try to remember where each symbol is. Every game opens with a brief peek at the whole board before the cards flip back down, then it's down to memory, moves and the clock. A live stat row tracks moves, elapsed time and pairs found, while a modal with confetti celebrates the win and recaps your score against your personal best. The whole interface is fully bilingual, switching instantly between European Portuguese and English.
 
 ## 📦 What's Inside
 
